@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta property="og:title" content="Для тебя 🌸">
+<meta property="og:description" content="Открой меня">
+<title>Для тебя 🌸</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(circle at 50% 42%,#4a1c4e,#1b0b2a 60%,#0b0514);font-family:Georgia,"Times New Roman",serif;-webkit-tap-highlight-color:transparent;cursor:pointer}
+svg{position:fixed;inset:0;width:100%;height:100%}
+.petal{transform:rotate(var(--a)) scale(.16,.55);opacity:.0;transition:transform 2.6s cubic-bezier(.25,.8,.3,1) var(--d),opacity 1s ease var(--d)}
+.open .petal{transform:rotate(var(--r)) scale(1);opacity:.95}
+.stem{stroke-dasharray:300;stroke-dashoffset:300;transition:stroke-dashoffset 1.6s ease}
+.open .stem{stroke-dashoffset:0}
+.leaf{transform:scale(0);transition:transform 1.4s ease 1s}
+.open .leaf{transform:scale(1)}
+#heart{transform:scale(0);opacity:0;transition:transform 1.3s cubic-bezier(.3,1.5,.5,1) 3.3s,opacity .6s ease 3.3s}
+.open #heart{transform:scale(1);opacity:1}
+#beat{animation:beat 1.8s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1)}15%{transform:scale(1.06)}30%{transform:scale(1)}45%{transform:scale(1.04)}}
+#msg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-style:italic;font-size:17px;line-height:1.25;text-shadow:0 1px 4px #8a0030}
+.spark{position:fixed;bottom:-30px;color:#ff9ec4;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(40deg);opacity:0}}
+</style>
+</head>
+<body>
+<svg id="scene" viewBox="-200 -230 400 500" preserveAspectRatio="xMidYMid meet" aria-label="Распускающийся цветок">
+  <defs>
+    <linearGradient id="p1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#8e1f5c"/><stop offset="1" stop-color="#ff7eb0"/></linearGradient>
+    <linearGradient id="p2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c2336f"/><stop offset="1" stop-color="#ffb3cf"/></linearGradient>
+    <linearGradient id="p3" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e0517f"/><stop offset="1" stop-color="#ffe0ea"/></linearGradient>
+    <radialGradient id="h" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ff6b81"/><stop offset="1" stop-color="#b80038"/></radialGradient>
+  </defs>
+  <path class="stem" d="M0 40 C 12 120, -14 180, 0 270" fill="none" stroke="#3f8f5a" stroke-width="7" stroke-linecap="round"/>
+  <g transform="translate(0 205)"><path class="leaf" d="M0 0 C 20 -40, 75 -45, 100 -28 C 70 5, 30 14, 0 0Z" fill="#3f8f5a"/><path class="leaf" d="M-4 22 C -24 -14, -72 -20, -95 -6 C -66 26, -30 36, -4 22Z" fill="#357a4c"/></g>
+  <g id="flower"></g>
+  <g id="heart"><g id="beat">
+    <path d="M0 74 C -30 52, -102 14, -102 -34 C -102 -68, -76 -86, -50 -86 C -27 -86, -9 -73, 0 -54 C 9 -73, 27 -86, 50 -86 C 76 -86, 102 -68, 102 -34 C 102 14, 30 52, 0 74Z" fill="url(#h)" stroke="#ffd0da" stroke-width="2"/>
+    <foreignObject x="-78" y="-70" width="156" height="100"><div xmlns="http://www.w3.org/1999/xhtml" id="msg"></div></foreignObject>
+  </g></g>
+</svg>
+<script>
+// Сюда можно добавлять свои фразы: каждая в кавычках, после неё запятая.
+const PHRASES = [
+"Я люблю тебя","Ты — моё счастье","Скучаю по тебе","Ты всегда в моём сердце","Мне тепло от мысли о тебе",
+"Ты — мой любимый человек","Обнимаю тебя крепко","С тобой мир ярче","Ты — моё чудо","Думаю о тебе",
+"Расстояние не меняет главного","Ты — мой дом","Люблю твою улыбку","Ты мне дороже всех","Мы скоро обнимемся",
+"Ты — лучшее, что есть у меня","Моё сердце рядом с тобой","Люблю тебя сильнее, чем вчера","Ты — мой свет","Спасибо, что ты есть",
+"Ты делаешь меня счастливее","Я рядом, даже издалека","Ты — моя радость","Хочу быть рядом с тобой","Ты неповторимое чудо",
+"Люблю каждую мелочь в тебе","Ты — моя нежность","Каждый день выбираю тебя","Твой голос — моя любимая музыка","Ты — моё вдохновение",
+"Между нами только километры","Я тобой горжусь","Ты — моя самая тёплая мысль","Одно небо на двоих","Люблю тебя всем сердцем",
+"Ты — подарок судьбы","Пусть день будет нежным","Целую тебя мысленно","Ты — моё «всегда»","С тобой хочется мечтать",
+"Мне нужны твои объятия","Моя любовь летит к тебе","Ты прекрасный человек","Жду нашей встречи","Ты — мой покой",
+"Улыбнись: тебя любят","Ты — моя удача","Люблю тебя просто так","Ты — половинка моей души","Береги себя для меня",
+"Ты — моё самое родное","Мысленно держу тебя за руку","С тобой всё имеет смысл","Ты — моя весна","Я выбираю нас",
+"Ты снишься мне","Мой самый близкий человек","Любовь сильнее расстояний","Ты — моя мечта","Навсегда в моём сердце"
+];
+const day = () => Math.floor((Date.now() + 3*3600e3) / 864e5); // сутки по Москве, UTC+3
+let shown;
+function setMsg(){ shown = day(); document.getElementById('msg').textContent = PHRASES[shown % PHRASES.length]; }
+
+const flower = document.getElementById('flower');
+const petal = "M0 0 C -48 -30, -62 -112, 0 -168 C 62 -112, 48 -30, 0 0Z";
+[[10,1,0,'p1',.2],[9,.8,20,'p2',.6],[8,.6,8,'p3',1]].forEach(([n,size,shift,fill,delay])=>{
+  const g = document.createElementNS('http://www.w3.org/2000/svg','g');
+  g.setAttribute('transform',`scale(${size})`);
+  for(let i=0;i<n;i++){
+    const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+    const r = i*360/n + shift;
+    const signed = ((r + 180) % 360) - 180;
+    p.setAttribute('d',petal); p.setAttribute('fill',`url(#${fill})`);
+    p.setAttribute('stroke','#ffd6e6'); p.setAttribute('stroke-opacity','.35');
+    p.setAttribute('class','petal');
+    p.style.cssText = `--r:${r}deg;--a:${(signed*.12).toFixed(1)+'deg'};--d:${delay + (i%3)*.12}s`;
+    // поворот в сторону раскрытия по кратчайшему пути
+    p.style.setProperty('--r', signed+'deg');
+    g.appendChild(p);
+  }
+  flower.appendChild(g);
+});
+for(let i=0;i<16;i++){
+  const s = document.createElement('span'); s.className='spark'; s.textContent = i%3 ? '•' : '♥';
+  s.style.cssText = `left:${Math.random()*100}%;font-size:${8+Math.random()*12}px;animation-duration:${8+Math.random()*9}s;animation-delay:${Math.random()*9}s;opacity:.7`;
+  document.body.appendChild(s);
+}
+const scene = document.getElementById('scene');
+function play(){
+  scene.classList.remove('open'); scene.getBoundingClientRect();
+  setTimeout(()=>scene.classList.add('open'),250);
+}
+setMsg(); play();
+document.addEventListener('click', play);
+setInterval(()=>{ if(day()!==shown){ setMsg(); play(); } }, 1000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden && day()!==shown){ setMsg(); play(); } });
+</script>
+</body>
+</html>
